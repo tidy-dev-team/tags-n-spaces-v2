@@ -4,6 +4,9 @@ export function getEffects(node: InstanceNode) {
     INNER_SHADOW: "Inner shadow",
     BACKGROUND_BLUR: "Background blur",
     LAYER_BLUR: "Layer blur",
+    NOISE: "Noise",
+    TEXTURE: "Texture",
+    GLASS: "Glass",
   };
 
   const effects = node.effects;

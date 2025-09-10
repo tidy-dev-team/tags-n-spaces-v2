@@ -1,0 +1,47 @@
+/* Figma Plugin Styles */
+
+/* Base styles for the plugin UI */
+.plugin-container {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: #333;
+}
+
+/* Button styles */
+.plugin-button {
+  background-color: #007acc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.plugin-button:hover {
+  background-color: #005aa3;
+}
+
+.plugin-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Container styles */
+.plugin-section {
+  margin-bottom: 16px;
+}
+
+/* Text styles */
+.plugin-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.plugin-description {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 12px;
+}

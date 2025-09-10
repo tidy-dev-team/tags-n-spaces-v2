@@ -4,10 +4,8 @@ import {
   render,
   VerticalSpace,
 } from "@create-figma-plugin/ui";
-import { emit, on } from "@create-figma-plugin/utilities";
+import { emit } from "@create-figma-plugin/utilities";
 import { h } from "preact";
-
-import styles from "../styles.css";
 
 function Plugin() {
   function handleClickAll() {

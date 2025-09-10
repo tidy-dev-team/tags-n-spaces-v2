@@ -9,6 +9,8 @@
     "@create-figma-plugin/tsconfig": "^2.1.4",
     "@figma/plugin-typings": "^1.71.0",
     "@types/node": "^18",
+    "@types/prismjs": "^1.26.0",
+    "@types/react": "^18",
     "@typescript-eslint/eslint-plugin": "^5.45.0",
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-prettier": "^4.2.1",
@@ -28,20 +30,15 @@
       "devAllowedDomains": "none"
     },
     "id": "1346434530267078348",
-    "name": "Tidy Auto Docs",
-    "menu": [
-      {
-        "name": "Tags and Spacings",
-        "main": "src/tidy_tags_and_spaces/code.ts",
-        "ui": "src/tidy_tags_and_spaces/ui.tsx"
-      }
-    ],
-    "relaunchButtons": {
-      "tidyDoc": {
-        "name": "Documentation Composer",
-        "main": "src/tidy_doc/code.ts",
-        "ui": "src/tidy_doc/ui.tsx"
-      }
+    "name": "Tidy TS",
+    "main": "src/tidy_tags_and_spaces/code.ts",
+    "ui": "src/tidy_tags_and_spaces/ui.tsx",
+    "networkAccess": {
+      "allowedDomains": [
+        "none"
+      ],
+      "reasoning": "",
+      "devAllowedDomains": []
     },
     "enablePrivatePluginApi": true
   }

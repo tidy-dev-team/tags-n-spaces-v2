@@ -1,1 +1,18 @@
-{"api":"1.0.0","editorType":["figma"],"id":"xxxxxxx64546494040asdfasdf","name":"Tidy TS","main":"build/main.js","ui":"build/ui.js","relaunchButtons":[{"name":"Documentation Composer","command":"tidyDoc"}],"networkAccess":{"allowedDomains":["none"]},"enablePrivatePluginApi":true}
+{
+  "api": "1.0.0",
+  "editorType": [
+    "figma"
+  ],
+  "id": "1346434530267078348",
+  "name": "Tidy TS",
+  "main": "build/main.js",
+  "ui": "build/ui.js",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ],
+    "devAllowedDomains": [],
+    "reasoning": ""
+  },
+  "enablePrivatePluginApi": true
+}
