@@ -94,7 +94,9 @@ function buildMarksForPaddings(node, sameColor, rootSize, units) {
         leftPaddingMarker,
         units,
         "HORIZONTAL",
-        node
+        node,
+        node,
+        "paddingLeft"
       );
 
       leftPaddingMarker.name = ".padding-marker_left";
@@ -116,7 +118,9 @@ function buildMarksForPaddings(node, sameColor, rootSize, units) {
         rightPaddingMarker,
         units,
         "HORIZONTAL",
-        node
+        node,
+        node,
+        "paddingRight"
       );
       rightPaddingMarker.name = ".padding-marker_right";
       paddingMarkers.push(rightPaddingMarker);
@@ -133,7 +137,9 @@ function buildMarksForPaddings(node, sameColor, rootSize, units) {
         topPaddingMarker,
         units,
         "VERTICAL",
-        node
+        node,
+        node,
+        "paddingTop"
       );
 
       const shift = getMarkerShift(topPaddingMarker);
@@ -155,7 +161,9 @@ function buildMarksForPaddings(node, sameColor, rootSize, units) {
         bottomPaddingMarker,
         units,
         "VERTICAL",
-        node
+        node,
+        node,
+        "paddingBottom"
       );
       const shift = getMarkerShift(bottomPaddingMarker);
       bottomPaddingMarker.resize(

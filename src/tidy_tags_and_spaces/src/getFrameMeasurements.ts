@@ -15,7 +15,9 @@ export default function getFrameMeasurements(
     rightMarker,
     units,
     "VERTICAL",
-    frame
+    frame,
+    undefined,
+    undefined
   );
   setMarkerSizeProps(
     rootElementSize,
@@ -23,7 +25,9 @@ export default function getFrameMeasurements(
     bottomMarker,
     units,
     "HORIZONTAL",
-    frame
+    frame,
+    undefined,
+    undefined
   );
   rightMarker.resize(rightMarker.width, frame.height);
   rightMarker.x = frame.x + frame.width;

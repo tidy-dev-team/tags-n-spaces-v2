@@ -26,7 +26,9 @@ function buildMarksForVertical(
           marker,
           units,
           "VERTICAL",
-          frame
+          frame,
+          frame,
+          "itemSpacing"
         );
         const shift = getMarkerShift(marker);
         marker.resize(frame.width + shift, space);

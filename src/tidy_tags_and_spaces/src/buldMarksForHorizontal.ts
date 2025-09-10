@@ -26,7 +26,9 @@ function buildMarksForHorizontal(
           marker,
           units,
           "HORIZONTAL",
-          frame
+          frame,
+          frame,
+          "itemSpacing"
         );
 
         marker.name = `.spacing-marker-${index + 1}_horizontal`;

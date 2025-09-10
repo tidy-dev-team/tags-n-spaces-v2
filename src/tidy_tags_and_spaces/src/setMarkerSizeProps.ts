@@ -1,5 +1,9 @@
 import { setMarkerProps } from "./tns_subFunctions";
 import { setTextProps } from "../../plugin-utility-functions/micro_utils";
+import {
+  findBoundVariable,
+  findClosestVariable,
+} from "../../utils/variable-utils";
 
 type direction = "VERTICAL" | "HORIZONTAL";
 
@@ -9,13 +13,14 @@ export function setMarkerSizeProps(
   marker: InstanceNode,
   units: string,
   direction: direction,
-  frame: SceneNode
+  frame: SceneNode,
+  node?: SceneNode,
+  property?: string
 ) {
   if (units === "rem") {
     const remSize = Math.round((+markerSize / rootSize) * 1000) / 1000;
     setTextProps(marker, "text", `${remSize}rem`);
-  }
-  if (units === "percent") {
+  } else if (units === "percent") {
     if (direction === "VERTICAL") {
       console.log("markerSize, frame.height :>> ", markerSize, frame.height);
       const percentSize = Math.ceil((+markerSize / frame.height) * 100);
@@ -26,10 +31,28 @@ export function setMarkerSizeProps(
       const percentSize = Math.ceil((+markerSize / frame.width) * 100);
       setTextProps(marker, "text", `${percentSize}%`);
     }
-  }
-  if (units === "px") {
-    setTextProps(marker, "text", markerSize);
-    // setMarkerProps(marker, markerSize);
+  } else if (units === "var") {
+    let variableMatch = null;
+
+    // First, try to find a bound variable if node and property are provided
+    if (node && property) {
+      variableMatch = findBoundVariable(node, property);
+    }
+
+    // If no bound variable found, try to find closest variable by value
+    if (!variableMatch) {
+      variableMatch = findClosestVariable(markerSize);
+    }
+
+    if (variableMatch) {
+      setTextProps(marker, "text", variableMatch);
+    } else {
+      // Fallback to pixel value if no variable found
+      setTextProps(marker, "text", `${markerSize}px`);
+    }
+  } else {
+    // Default to pixels (including when units === "px")
+    setTextProps(marker, "text", `${markerSize}px`);
   }
   // if (direction === "VERTICAL") {
   //   console.log("rootSize :>> ", rootSize);

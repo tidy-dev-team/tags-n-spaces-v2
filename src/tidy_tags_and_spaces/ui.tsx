@@ -121,6 +121,7 @@ function Plugin() {
     { children: <Text>Pixels</Text>, value: "px" },
     { children: <Text>Rem</Text>, value: "rem" },
     { children: <Text>Percent</Text>, value: "percent" },
+    { children: <Text>Variables</Text>, value: "var" },
   ];
 
   function handleUnitsChange(event: JSX.TargetedEvent<HTMLInputElement>) {
