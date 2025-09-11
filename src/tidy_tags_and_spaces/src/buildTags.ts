@@ -22,7 +22,8 @@ export default function buildTags(
   tagDirection,
   instances,
   textElements,
-  elementMaxWidth?
+  elementMaxWidth?,
+  indexingScheme?: string
 ) {
   // Use the improved tag placement algorithm
   return buildTagsImproved(
@@ -31,7 +32,8 @@ export default function buildTags(
     tagDirection,
     instances,
     textElements,
-    elementMaxWidth
+    elementMaxWidth,
+    indexingScheme
   );
 }
 

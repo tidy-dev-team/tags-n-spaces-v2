@@ -43,6 +43,7 @@ function Plugin() {
     useState<boolean>(true);
   const [textElementCheck, setTextElementCheck] = useState<boolean>(false);
   const [indexLetter, setIndexLetter] = useState<string>("A");
+  const [indexingScheme, setIndexingScheme] = useState<string>("alphabetic");
   const [maxWidth, setMaxWidth] = useState<number>(0);
   const [sizeCheck, setSizeCheck] = useState<boolean>(true);
   const [paddingsCheck, setPaddingsCheck] = useState<boolean>(true);
@@ -71,6 +72,7 @@ function Plugin() {
 
   const uiState = {
     index: indexLetter,
+    indexingScheme: indexingScheme,
     tagDirection: tagDirection,
     instances: instanceElementCheck,
     textElements: textElementCheck,
@@ -155,6 +157,11 @@ function Plugin() {
   function handleTextElementCheck() {
     setTextElementCheck(!textElementCheck);
   }
+  function handleIndexingSchemeChange(
+    event: JSX.TargetedEvent<HTMLInputElement>
+  ) {
+    setIndexingScheme(event.currentTarget.value);
+  }
 
   const dropdownOptions = [
     { value: "top" },
@@ -162,6 +169,14 @@ function Plugin() {
     { value: "bottom" },
     { value: "left" },
     { value: "auto" },
+  ];
+
+  const indexingSchemeOptions = [
+    { value: "alphabetic", children: "Alphabetic (a, b, c...)" },
+    { value: "numeric", children: "Numeric (1, 2, 3...)" },
+    { value: "geometric", children: "Geometric (●, ■, ▲...)" },
+    { value: "circled", children: "Circled Numbers (①, ②, ③...)" },
+    { value: "default", children: "Extended (a-z, 0-9, symbols)" },
   ];
 
   return (
@@ -176,6 +191,17 @@ function Plugin() {
           onChange={handleChange}
           options={dropdownOptions}
           value={tagDirection}
+          variant="border"
+          style={{ width: "232px" }}
+        />
+      </div>
+      <VerticalSpace space="medium" />
+      <div className="input-row" style={rowStyle}>
+        <Text>Index&nbsp;style: </Text>
+        <Dropdown
+          onChange={handleIndexingSchemeChange}
+          options={indexingSchemeOptions}
+          value={indexingScheme}
           variant="border"
           style={{ width: "232px" }}
         />

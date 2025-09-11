@@ -1,6 +1,15 @@
 //@ts-nocheck
 import { findDocFrame } from "../../plugin-utility-functions/findParentPage";
 import { isHackElement } from "./isHackElement";
+import {
+  abc,
+  NUMERIC_INDEXES,
+  ALPHABETIC_LOWERCASE,
+  ALPHABETIC_UPPERCASE,
+  GEOMETRIC_SHAPES,
+  CIRCLED_NUMBERS,
+  INDEX_SCHEMES,
+} from "../../plugin-constants/constants";
 
 //^ here we collect all the info on instances
 export const elementsCoordinatesAndDimensions = [];
@@ -72,11 +81,112 @@ export function findAllNodes(frame, instances, textElements): void {
   });
 }
 
-//-> new string of indexes for tags accorging to user input
+//-> Enhanced index generation with support for unlimited indexes
 export function newABC(string, start) {
   const startIndex = string.indexOf(start.toLowerCase());
   const newString = string.slice(startIndex);
   return newString;
+}
+
+//-> Generate index string for element at given position
+export function generateIndexForPosition(
+  position: number,
+  indexScheme: string = abc
+): string {
+  const schemeLength = indexScheme.length;
+
+  if (position < schemeLength) {
+    // Single character index
+    return indexScheme[position];
+  } else {
+    // Multi-character index for positions beyond single character limit
+    const firstChar = Math.floor(position / schemeLength);
+    const secondChar = position % schemeLength;
+
+    if (firstChar < schemeLength) {
+      // Two character combination (e.g., "aa", "ab", "ac"...)
+      return indexScheme[firstChar] + indexScheme[secondChar];
+    } else {
+      // Three character combination for very large numbers
+      const thirdCharIndex = Math.floor(firstChar / schemeLength);
+      const secondCharIndex = firstChar % schemeLength;
+      return (
+        indexScheme[thirdCharIndex] +
+        indexScheme[secondCharIndex] +
+        indexScheme[secondChar]
+      );
+    }
+  }
+}
+
+//-> Generate array of indexes for given count and scheme
+export function generateIndexArray(
+  count: number,
+  startChar: string = "a",
+  indexScheme: string = abc
+): string[] {
+  const startIndex = indexScheme.indexOf(startChar.toLowerCase());
+  const indexes: string[] = [];
+
+  for (let i = 0; i < count; i++) {
+    const position = startIndex + i;
+    indexes.push(generateIndexForPosition(position, indexScheme));
+  }
+
+  return indexes;
+}
+
+//-> Smart index generation based on element count
+export function generateSmartIndexes(
+  elementCount: number,
+  preferences?: {
+    scheme?: "default" | "numeric" | "alphabetic" | "geometric" | "circled";
+    startChar?: string;
+    avoidAmbiguous?: boolean;
+  }
+): string[] {
+  const {
+    scheme = "default",
+    startChar = "a",
+    avoidAmbiguous = true,
+  } = preferences || {};
+
+  let selectedScheme: string;
+
+  // Select appropriate scheme based on element count and preferences
+  switch (scheme) {
+    case "numeric":
+      selectedScheme = NUMERIC_INDEXES;
+      break;
+    case "alphabetic":
+      selectedScheme = ALPHABETIC_LOWERCASE;
+      break;
+    case "geometric":
+      selectedScheme = GEOMETRIC_SHAPES;
+      break;
+    case "circled":
+      selectedScheme = CIRCLED_NUMBERS;
+      break;
+    default:
+      selectedScheme = abc;
+  }
+
+  // Remove ambiguous characters if requested
+  if (avoidAmbiguous) {
+    selectedScheme = selectedScheme
+      .replace(/[0oO]/g, "") // Remove 0, o, O that can be confusing
+      .replace(/[1lI]/g, "") // Remove 1, l, I that can be confusing
+      .replace(/[2zZ]/g, ""); // Remove potentially confusing characters
+  }
+
+  // For small counts, use optimal schemes
+  if (elementCount <= 10 && scheme === "default") {
+    selectedScheme = ALPHABETIC_LOWERCASE; // a-j is clearest for small sets
+  } else if (elementCount <= 26 && scheme === "default") {
+    selectedScheme = ALPHABETIC_LOWERCASE; // Full alphabet for medium sets
+  }
+
+  return generateIndexArray(elementCount, startChar, selectedScheme);
 }
 
 //-> setting tag direction according to user input

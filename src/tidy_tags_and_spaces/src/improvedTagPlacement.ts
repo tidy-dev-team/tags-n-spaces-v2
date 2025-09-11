@@ -19,6 +19,7 @@ import {
   elementsCoordinatesAndDimensions,
   getTagInstance,
   addLink,
+  generateSmartIndexes,
 } from "./tagBuilgingFunctions";
 import { setVariantProps } from "../../plugin-utility-functions/setVariantProps";
 import { getEffects } from "./getEffects";
@@ -76,17 +77,51 @@ export function buildTagsImproved(
   tagDirection: string,
   instances: boolean,
   textElements: boolean,
-  elementMaxWidth?: number
+  elementMaxWidth?: number,
+  indexingScheme?: string
 ) {
   const minSizeProperty = frame.minWidth ? frame.minWidth : null;
   const tagElements = [];
-  const stringOfIndexes = newABC(abc, start);
   const tagComp = getToolComp(".DS anatomy tags");
 
   elementsCoordinatesAndDimensions.length = 0;
   findAllNodes(frame, instances, textElements);
 
   const indexes = buildIndexesFrame(frame);
+
+  // Sort by elementX value (left to right)
+  elementsCoordinatesAndDimensions.sort((a, b) => a[0] - b[0]);
+
+  // Generate smart indexes based on element count and user preferences
+  const elementCount = elementsCoordinatesAndDimensions.length;
+  let indexingPreferences = {
+    scheme: (indexingScheme || "alphabetic") as
+      | "default"
+      | "numeric"
+      | "alphabetic"
+      | "geometric"
+      | "circled",
+    startChar: start,
+    avoidAmbiguous: true,
+  };
+
+  // Auto-determine optimal indexing scheme if not specified or set to default
+  if (!indexingScheme || indexingScheme === "default") {
+    if (elementCount <= 10) {
+      indexingPreferences.scheme = "alphabetic"; // a-j is clearest for small sets
+    } else if (elementCount <= 26) {
+      indexingPreferences.scheme = "alphabetic"; // Full alphabet for medium sets
+    } else if (elementCount <= 35) {
+      indexingPreferences.scheme = "default"; // Mixed alphanumeric
+    } else {
+      indexingPreferences.scheme = "default"; // Full enhanced set with multi-character support
+    }
+  }
+
+  const stringOfIndexes = generateSmartIndexes(
+    elementCount,
+    indexingPreferences
+  );
 
   // Sort by elementX value (left to right)
   elementsCoordinatesAndDimensions.sort((a, b) => a[0] - b[0]);

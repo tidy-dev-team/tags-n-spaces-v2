@@ -32,7 +32,8 @@ export default function () {
             data.tagDirection,
             data.instances,
             data.textElements,
-            data.maxWidth
+            data.maxWidth,
+            data.indexingScheme
           );
           placeSameCoordinates(tags, topParent);
           figma.clientStorage.setAsync("params", data);
