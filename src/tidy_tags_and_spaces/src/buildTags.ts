@@ -14,6 +14,7 @@ import {
 import { setVariantProps } from "../../plugin-utility-functions/setVariantProps";
 import { getEffects } from "./getEffects";
 import { makeLabelTextFlow } from "../../tidy_doc/src/buildDocumentationBlock";
+import { buildTagsImproved } from "./improvedTagPlacement";
 
 export default function buildTags(
   frame,
@@ -23,122 +24,21 @@ export default function buildTags(
   textElements,
   elementMaxWidth?
 ) {
-  const minSizeProperty = frame.minWidth ? frame.minWidth : null;
-
-  // const minSizeElement = elementMinSize ? findMinSizeElement(frame) : null;
-  const tagElements = [];
-  const stringOfIndexes = newABC(abc, start);
-  const frameMidPoint = frame.y + frame.height / 2;
-
-  const tagComp = getToolComp(".DS anatomy tags");
-
-  elementsCoordinatesAndDimensions.length = 0;
-
-  findAllNodes(frame, instances, textElements);
-
-  const indexes = buildIndexesFrame(frame);
-
-  //! sort by elementX value
-  elementsCoordinatesAndDimensions.sort((a, b) => a[0] - b[0]);
-
-  elementsCoordinatesAndDimensions.forEach((element, index, array) => {
-    const [
-      elementX,
-      elementY,
-      elementWidth,
-      elementHeight,
-      elementName,
-      linkTarget,
-      elementStyleName,
-      elementFontName,
-      elementFontSize,
-    ] = element;
-
-    const midX = elementX + elementWidth / 2;
-    const midY = elementY + elementHeight / 2;
-    const aboveMidLine = midY > frameMidPoint;
-
-    const tag = buildTagElements(
-      tagDirection,
-      tagComp,
-      frame,
-      midY,
-      midX,
-      index,
-      array,
-      aboveMidLine,
-      elementX,
-      elementY,
-      elementWidth,
-      elementHeight
-    );
-
-    const indexWithLabel = tagComp
-      .findOne((node) => node.name === "type=text")
-      .createInstance();
-    indexes.appendChild(indexWithLabel);
-
-    // set up index row
-    if (linkTarget) {
-      addLink({ component: indexWithLabel, link: linkTarget });
-    } else {
-      setTextProps(indexWithLabel, "link", "");
-    }
-
-    // set component props
-    setTextProps(tag, "index", `${stringOfIndexes[index]}`);
-    setTextProps(indexWithLabel, "index", `${stringOfIndexes[index]}`);
-
-    if (elementStyleName) {
-      setTextProps(
-        indexWithLabel,
-        "label",
-        `${elementName}, ${elementStyleName} (${elementFontName.family} ${elementFontName.style} - ${elementFontSize}px)`
-      );
-    } else {
-      setTextProps(indexWithLabel, "label", elementName);
-    }
-
-    if (linkTarget) {
-      setTextProps(indexWithLabel, "link", `see documentation`);
-    }
-
-    if (elementName === "Icon") {
-      setTextProps(indexWithLabel, "label", `Icon - ${elementWidth}px`);
-      setTextProps(indexWithLabel, "link", "");
-    }
-    // set up proper naming for tag and index instances
-    tag.name = `.tag`;
-    // tag.name = `${stringOfIndexes[index]}_${elementName}`;
-    indexWithLabel.name = `.${stringOfIndexes[index]}_${elementName}`;
-    tagElements.push(tag);
-  });
-
-  if (minSizeProperty)
-    addMinSizeIndex(minSizeProperty, tagComp, indexes, frame);
-
-  if (elementMaxWidth && elementMaxWidth > 0)
-    addMaxWidth(frame, tagComp, indexes, elementMaxWidth);
-  addBorderRadius(frame, tagComp, indexes);
-  addEffectsInfo(frame, tagComp, indexes);
-  addStrokeInfo(frame, tagComp, indexes);
-
-  //! find size of all tags (and frame) together
-  const tagBounds = computeMaximumBounds(tagElements);
-  const yLimit =
-    tagBounds[1].y > frame.absoluteBoundingBox.y + frame.height
-      ? tagBounds[1].y
-      : frame.absoluteBoundingBox.y + frame.height;
-  indexes.y = yLimit + 52;
-
-  tagElements.push(indexes);
-  indexes.children.forEach((child) => {
-    if (child.type === "INSTANCE") {
-      makeLabelTextFlow(child);
-    }
-  });
-  return tagElements;
+  // Use the improved tag placement algorithm
+  return buildTagsImproved(
+    frame,
+    start,
+    tagDirection,
+    instances,
+    textElements,
+    elementMaxWidth
+  );
 }
+
+/*
+ * Legacy functions kept for reference (these are now handled in improvedTagPlacement.ts)
+ * Uncomment and use these if you need to revert to the old algorithm
+ */
 
 function addMinSizeIndex(
   minSize: number,
