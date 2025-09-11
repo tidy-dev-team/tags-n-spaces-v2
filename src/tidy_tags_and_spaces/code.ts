@@ -55,7 +55,7 @@ export default function () {
       .catch((error) => console.log("error :>> ", error));
   });
 
-  showUI({ height: 556, width: 350 });
+  showUI({ height: 472, width: 350 });
   figma.clientStorage.getAsync("params").then((params) => {
     emit("LOAD_DATA", params);
   });

@@ -49,7 +49,7 @@ function Plugin() {
   const [paddingsCheck, setPaddingsCheck] = useState<boolean>(true);
   const [spacingCheck, setSpacingCheck] = useState<boolean>(true);
   const [sameSpacingsColor, setSameSpacingsColor] = useState<boolean>(true);
-  const [isShallow, setIsShallow] = useState<boolean>(false);
+  const [isShallow, setIsShallow] = useState<boolean>(true);
   const [rootElementSize, setRootElementSize] = useState<number>(16);
   const [units, setUnits] = useState<string>("px");
   const [isRootSizeEnabled, setIsRootSizeEnabled] = useState<boolean>(false);
@@ -207,7 +207,7 @@ function Plugin() {
         />
       </div>
       <VerticalSpace space="large" />
-      <div
+      {/* <div
         style={{ display: "flex", flexDirection: "rows", alignItems: "center" }}
       >
         <div className="spacer" style={{ width: "86px" }}></div>
@@ -222,8 +222,8 @@ function Plugin() {
         ></Checkbox>
         <Text>Text elements</Text>
       </div>
-      <VerticalSpace space="large" />
-      <div className="input-row" style={consdensedRowStyleRightShift}>
+      <VerticalSpace space="large" /> */}
+      {/* <div className="input-row" style={consdensedRowStyleRightShift}>
         <TextboxNumeric
           revertOnEscapeKeyDown
           integer
@@ -233,8 +233,8 @@ function Plugin() {
           style={{ width: "52px" }}
         />
         <Text>Maximum element width (px)</Text>
-      </div>
-      <VerticalSpace space="large" />
+      </div> */}
+      {/* <VerticalSpace space="large" /> */}
       <div className="input-row" style={rowStyle}>
         <Textbox
           revertOnEscapeKeyDown
@@ -268,7 +268,7 @@ function Plugin() {
         </Checkbox>
       </div>
       <VerticalSpace space="medium" />
-      <div
+      {/* <div
         style={{ display: "flex", flexDirection: "rows", alignItems: "center" }}
       >
         <div className="spacer" style={{ width: "84px" }}></div>
@@ -288,8 +288,8 @@ function Plugin() {
           onClick={handleSearchDepthCheckboxClick}
         ></Checkbox>
         <Text>Look for auto layout spacings only</Text>
-      </div>
-      <VerticalSpace space="extraLarge" />
+      </div> */}
+      {/* <VerticalSpace space="extraLarge" /> */}
       <div
         className="input-row"
         style={{
