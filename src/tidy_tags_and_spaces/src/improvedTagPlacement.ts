@@ -128,7 +128,7 @@ export function buildTagsImproved(
     elementCount,
     scheme: indexingPreferences.scheme,
     generatedIndexes: stringOfIndexes,
-    indexesLength: stringOfIndexes.length
+    indexesLength: stringOfIndexes.length,
   });
 
   // Sort by elementX value (left to right)
@@ -186,14 +186,12 @@ export function buildTagsImproved(
   tagPlacements.forEach((placement, index) => {
     const tagIndex = stringOfIndexes[index] || `${index + 1}`; // Fallback to simple numbering
     if (!stringOfIndexes[index]) {
-      console.warn(`Missing index for position ${index}, using fallback: ${tagIndex}`);
+      console.warn(
+        `Missing index for position ${index}, using fallback: ${tagIndex}`
+      );
     }
-    
-    const tag = createAndPositionTag(
-      placement,
-      tagComp,
-      tagIndex
-    );
+
+    const tag = createAndPositionTag(placement, tagComp, tagIndex);
     tagElements.push(tag);
 
     // Create index label

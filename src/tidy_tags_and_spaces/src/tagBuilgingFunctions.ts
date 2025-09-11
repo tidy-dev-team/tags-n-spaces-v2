@@ -97,7 +97,7 @@ export function generateIndexForPosition(
   if (indexScheme === NUMERIC_INDEXES) {
     return String(position + 1); // Return numbers starting from 1
   }
-  
+
   const schemeLength = indexScheme.length;
 
   if (position < schemeLength) {
@@ -131,7 +131,7 @@ export function generateIndexArray(
   indexScheme: string = abc
 ): string[] {
   const indexes: string[] = [];
-  
+
   // For numeric schemes, start from 1 instead of looking for startChar
   if (indexScheme === NUMERIC_INDEXES) {
     for (let i = 0; i < count; i++) {
@@ -139,10 +139,10 @@ export function generateIndexArray(
     }
     return indexes;
   }
-  
+
   // For non-numeric schemes, use the original logic
   const startIndex = indexScheme.indexOf(startChar.toLowerCase());
-  
+
   for (let i = 0; i < count; i++) {
     const position = startIndex + i;
     indexes.push(generateIndexForPosition(position, indexScheme));
