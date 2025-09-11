@@ -207,34 +207,6 @@ function Plugin() {
         />
       </div>
       <VerticalSpace space="large" />
-      {/* <div
-        style={{ display: "flex", flexDirection: "rows", alignItems: "center" }}
-      >
-        <div className="spacer" style={{ width: "86px" }}></div>
-        <Checkbox
-          value={instanceElementCheck}
-          onClick={handleInstanceCheck}
-        ></Checkbox>
-        <Text style={{ marginRight: "16px" }}>Instances</Text>
-        <Checkbox
-          value={textElementCheck}
-          onClick={handleTextElementCheck}
-        ></Checkbox>
-        <Text>Text elements</Text>
-      </div>
-      <VerticalSpace space="large" /> */}
-      {/* <div className="input-row" style={consdensedRowStyleRightShift}>
-        <TextboxNumeric
-          revertOnEscapeKeyDown
-          integer
-          onInput={handleMaxWidthInput}
-          value={maxWidth}
-          variant="border"
-          style={{ width: "52px" }}
-        />
-        <Text>Maximum element width (px)</Text>
-      </div> */}
-      {/* <VerticalSpace space="large" /> */}
       <div className="input-row" style={rowStyle}>
         <Textbox
           revertOnEscapeKeyDown
@@ -268,28 +240,6 @@ function Plugin() {
         </Checkbox>
       </div>
       <VerticalSpace space="medium" />
-      {/* <div
-        style={{ display: "flex", flexDirection: "rows", alignItems: "center" }}
-      >
-        <div className="spacer" style={{ width: "84px" }}></div>
-        <Checkbox
-          value={sameSpacingsColor}
-          onClick={handleSpacingsColorChange}
-        ></Checkbox>
-        <Text>Use same color for all marks</Text>
-      </div>
-      <VerticalSpace space="medium" />
-      <div
-        style={{ display: "flex", flexDirection: "rows", alignItems: "center" }}
-      >
-        <div className="spacer" style={{ width: "84px" }}></div>
-        <Checkbox
-          value={isShallow}
-          onClick={handleSearchDepthCheckboxClick}
-        ></Checkbox>
-        <Text>Look for auto layout spacings only</Text>
-      </div> */}
-      {/* <VerticalSpace space="extraLarge" /> */}
       <div
         className="input-row"
         style={{
